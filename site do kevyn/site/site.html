@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BKD Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="home">
+
+    <div class="slider-overlay"></div>
+    <div class="container">
+      <nav class="top-nav">
+        <a class="logo" href="#home">BKD Store</a>
+        <div class="nav-links">
+          <a href="#home">Início</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <button class="cart-btn" id="cart-toggle" aria-label="Abrir carrinho">
+          🛒 <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Coleção premium</p>
+        <h1>O próximo celular ideal está aqui.</h1>
+        <p>Descubra modelos elegantes, rápidos e com acabamento sofisticado para o seu dia a dia.</p>
+        <div class="hero-actions">
+          <a class="hero-btn" href="#produtos">Explorar modelos</a>
+          <a class="hero-btn secondary" href="#sobre">Conhecer mais</a>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- Drawer do Carrinho -->
+   
+  <div id="cart-drawer" class="cart-drawer hidden" role="dialog" aria-label="Carrinho de compras">
+    <div class="cart-header">
+      <h2>Carrinho</h2>
+      <button id="cart-close" class="cart-close" aria-label="Fechar carrinho">×</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="cart-empty">Seu carrinho está vazio.</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        Total: <strong id="cart-total">R$ 0</strong>
+      </div>
+      <button class="btn-checkout" id="btn-checkout">Finalizar compra</button>
+    </div>
+  </div>
+  <div class="cart-overlay hidden" id="cart-overlay"></div>
+
+  <main class="container">
+    <section class="highlights" aria-label="Destaques da loja">
+      <div class="highlight-card">
+        <span class="highlight-icon">🚚</span>
+        <h3>Entrega rápida</h3>
+        <p>Envio ágil para todo o Brasil.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-icon">🛡️</span>
+        <h3>Garantia</h3>
+        <p>Produtos com segurança e suporte.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="highlight-icon">✨</span>
+        <h3>Novidades</h3>
+        <p>Celulares modernos e lançamentos.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <h2>Por que escolher a BKD Store?</h2>
+      <p>Oferecemos modelos modernos, atendimento acolhedor e uma experiência simples para quem quer comprar com confiança.</p>
+    </section>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="Pesquisar modelo ou marca...">
+      <div class="filters" role="toolbar" aria-label="Filtrar por marca">
+        <button data-brand="all" class="active">Todos</button>
+        <button data-brand="Apple">Apple</button>
+        <button data-brand="Samsung">Samsung</button>
+        <button data-brand="Xiaomi">Xiaomi</button>
+      </div>
+    </section>
+
+    <section id="produtos">
+      <div class="section-header">
+        <h2 class="section-title">Produtos em destaque</h2>
+        <span class="results-count" id="results-count"></span>
+      </div>
+
+      <div id="products" class="grid">
+        <article class="card" data-brand="Apple" data-name="iPhone 13" data-price="3499" data-price-label="R$ 3.499" data-desc="iPhone 13 com chip A15 Bionic, câmera dupla com modo noturno, Ceramic Shield e bateria com até 19 horas de reprodução de vídeo." data-front="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-blue-select-2021?wid=940&hei=1112&fmt=png-alpha" data-back="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-green-select-2021?wid=940&hei=1112&fmt=png-alpha">
+          <div class="card-badge">Apple</div>
+          <div class="card-photos">
+            <figure class="photo-box active"><img class="card-photo front" src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-blue-select-2021?wid=940&hei=1112&fmt=png-alpha" alt="iPhone 13 frente" loading="lazy"></figure>
+            <figure class="photo-box"><img class="card-photo back" src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-green-select-2021?wid=940&hei=1112&fmt=png-alpha" alt="iPhone 13 verso" loading="lazy"></figure>
+          </div>
+          <div class="photo-dots" aria-label="Trocar foto">
+            <button class="dot active" data-index="0" aria-label="Primeira foto"></button>
+            <button class="dot" data-index="1" aria-label="Segunda foto"></button>
+          </div>
+          <div class="card-info">
+            <h3>iPhone 13</h3>
+            <p class="price">R$ 3.499</p>
+            <div class="card-actions">
+              <button class="view">Ver detalhes</button>
+              <button class="add-cart" aria-label="Adicionar ao carrinho">🛒</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-brand="Samsung" data-name="Galaxy S22" data-price="2899" data-price-label="R$ 2.899" data-desc="Samsung Galaxy S22 com tela Dynamic AMOLED 2X de 6.1', câmera tripla com zoom óptico 3x e processador Snapdragon 8 Gen 1." data-front="https://images.samsung.com/is/image/samsung/p6pim/br/galaxy-s22-5g-sm-s901ezgkzto/gallery/br-galaxy-s22-5g-sm-s901ezgkzto-531610399?$650_519_PNG$" data-back="https://images.samsung.com/is/image/samsung/p6pim/br/galaxy-s23-5g-sm-s911ezgkzto/gallery/br-galaxy-s23-5g-sm-s911ezgkzto-534661325?$650_519_PNG$">
+          <div class="card-badge">Samsung</div>
+          <div class="card-photos">
+            <figure class="photo-box active"><img class="card-photo front" src="https://images.samsung.com/is/image/samsung/p6pim/br/galaxy-s22-5g-sm-s901ezgkzto/gallery/br-galaxy-s22-5g-sm-s901ezgkzto-531610399?$650_519_PNG$" alt="Galaxy S22 frente" loading="lazy"></figure>
+            <figure class="photo-box"><img class="card-photo back" src="https://images.samsung.com/is/image/samsung/p6pim/br/galaxy-s23-5g-sm-s911ezgkzto/gallery/br-galaxy-s23-5g-sm-s911ezgkzto-534661325?$650_519_PNG$" alt="Galaxy S22 verso" loading="lazy"></figure>
+          </div>
+          <div class="photo-dots" aria-label="Trocar foto">
+            <button class="dot active" data-index="0" aria-label="Primeira foto"></button>
+            <button class="dot" data-index="1" aria-label="Segunda foto"></button>
+          </div>
+          <div class="card-info">
+            <h3>Galaxy S22</h3>
+            <p class="price">R$ 2.899</p>
+            <div class="card-actions">
+              <button class="view">Ver detalhes</button>
+              <button class="add-cart" aria-label="Adicionar ao carrinho">🛒</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-brand="Xiaomi" data-name="Xiaomi 12" data-price="1999" data-price-label="R$ 1.999" data-desc="Xiaomi 12 com Snapdragon 8 Gen 1, carregamento rápido de 67W, tela AMOLED de 6.28' e bateria de 4500mAh. Excelente custo-benefício." data-front="https://i02.appmifile.com/9_operator_sg/21/09/2021/9f6b4687a6d8f7c1f4ffb8d5b5fa2f8c.png" data-back="https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-12-1.jpg">
+          <div class="card-badge">Xiaomi</div>
+          <div class="card-photos">
+            <figure class="photo-box active"><img class="card-photo front" src="https://i02.appmifile.com/9_operator_sg/21/09/2021/9f6b4687a6d8f7c1f4ffb8d5b5fa2f8c.png" alt="Xiaomi 12 frente" loading="lazy"></figure>
+            <figure class="photo-box"><img class="card-photo back" src="https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-12-1.jpg" alt="Xiaomi 12 verso" loading="lazy"></figure>
+          </div>
+          <div class="photo-dots" aria-label="Trocar foto">
+            <button class="dot active" data-index="0" aria-label="Primeira foto"></button>
+            <button class="dot" data-index="1" aria-label="Segunda foto"></button>
+          </div>
+          <div class="card-info">
+            <h3>Xiaomi 12</h3>
+            <p class="price">R$ 1.999</p>
+            <div class="card-actions">
+              <button class="view">Ver detalhes</button>
+              <button class="add-cart" aria-label="Adicionar ao carrinho">🛒</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Estado vazio -->
+      <div id="empty-state" class="empty-state hidden">
+        <p class="empty-icon">🔍</p>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Tente outro termo ou remova os filtros.</p>
+        <button id="clear-filters">Limpar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">↑</button>
+
+  <footer class="site-footer" id="contato">
+    <div class="container">
+      <p>📧 contato@bkdstore.com.br</p>
+      <p>📍 Rua das Inovações, 123 — São Paulo</p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalhes -->
+  <div id="modal" class="modal hidden" role="dialog" aria-hidden="true" aria-modal="true">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="Fechar">×</button>
+      <div class="modal-img-wrap">
+        <img id="modal-img" src="" alt="">
+      </div>
+      <div class="modal-info">
+        <span id="modal-brand-badge" class="modal-brand-badge"></span>
+        <h2 id="modal-name"></h2>
+        <p id="modal-price" class="price"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-actions">
+          <button id="buy" class="buy">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmação -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
